@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Companies</title>
+</head>
+<body>
+<!--<div th:insert="~{/fragments/fragment :: header}"></div>-->
+<!--<div>Hello <span sec:autentication="name"></span></div>-->
+<section layout:fragment="content">
+    <form action="/companies/filter" method="post" th:object="${companyFilterDro}">
+        <label>
+            <input type="text" th:object="${companyFilterDro.name}"> Name
+
+        </label><br>
+        <label>
+            <input type="text" th:object="${companyFilterDro.address}"> address
+        </label> <br>
+        <input type="submit" value="show">
+    </form>
+
+    <form action="/companies" method="get">
+        <select name="size" id="size">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+        </select>
+
+        <input type="submit" value="Show">
+    </form>
+    <ul>
+        <li th:each="company: ${companies}">
+            <a th:text="${company.name}" th:href="@{|/companies/${company.id}/reviews|}"/>
+            <span>-</span>
+            <span th:text="${company.id}"/>
+            <span>-</span>
+            <span th:text="${company.address}"/>
+            <span>-</span>
+            <span th:text="${company.description}"/>
+            <span>;</span>
+        </li>
+    </ul>
+    <a th:href="@{|/companies?size=5&page=${i}|}" th:each="i : ${#numbers.sequence(0, 5)}"
+       th:text="${i + 1} + '     '">
+        <span th:text="${i}"></span>
+    </a>
+</section>
+
+</body>
+</html>
