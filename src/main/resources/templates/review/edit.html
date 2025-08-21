@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:with="reviewId=${review.id}">
+    <meta charset="UTF-8">
+    <title>Edit</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+</head>
+<body>
+<form th:object="${review}" th:action="@{|/reviews/${review.id}/edit|}" th:method="put">
+
+    <p th:text="${review.id}" id="reviewId"></p>
+    <input type="hidden" th:field="*{companyId}">
+    <input type="hidden" th:field="*{userId}">
+    <div>
+        <label>Title
+            <input type="text" th:field="*{title}">
+        </label>
+    </div>
+    <div>
+        <label>Context
+            <input type="text" th:field="*{content}">
+        </label>
+    </div>
+
+    <div>
+        <label>Rating
+            <input type="number" th:field="*{rating}" min="0" max="5">
+        </label>
+    </div>
+
+    <input type="submit" value="Save">
+</form>
+
+</body>
+</html>
